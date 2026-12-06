@@ -17,7 +17,7 @@ jobs:
       ids: ${{ steps.g.outputs.ids }}
     steps:
       - id: g
-        run: echo "ids=$(python3 -c 'import json;print(json.dumps(list(range(1,21))))')" >> $GITHUB_OUTPUT
+        run: echo "ids=$(python3 -c 'import json;print(json.dumps(list(range(1,31))))')" >> $GITHUB_OUTPUT
 
   fire:
     needs: gen
@@ -39,5 +39,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          sleep 5
+          sleep 3
           gh workflow run run.yml --ref ${{ github.ref_name }}
